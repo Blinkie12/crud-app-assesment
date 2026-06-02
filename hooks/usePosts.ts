@@ -5,13 +5,13 @@ import { Post } from "@/types/post";
 export function usePosts() {
     const queryClient = useQueryClient();
 
-    // Query for fetching posts
+   
     const postsQuery = useQuery({
         queryKey: ["posts"],
         queryFn: fetchPosts,
     });
 
-    // Mutation for creating a post
+   
     const createMutation = useMutation({
         mutationFn: createPost,
         onSuccess: (newPost) => {
@@ -22,7 +22,7 @@ export function usePosts() {
         },
     });
 
-    // Mutation for updating a post
+   
     const updateMutation = useMutation({
         mutationFn: ({ id, title, body }: { id: number; title: string; body: string }) =>
             updatePost(id, { title, body }),
@@ -35,7 +35,7 @@ export function usePosts() {
         },
     });
 
-    // Mutation for deleting a post
+   
     const deleteMutation = useMutation({
         mutationFn: deletePost,
         onSuccess: (_, deletedId) => {

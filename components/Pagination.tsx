@@ -23,7 +23,7 @@ export default function Pagination({
     const startItem = totalItems === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
     const endItem = Math.min(currentPage * itemsPerPage, totalItems);
 
-    // Generate page numbers to display
+   
     const getPageNumbers = () => {
         const pages = [];
         const maxVisible = 5;
@@ -69,16 +69,16 @@ export default function Pagination({
 
     return (
         <div className="flex flex-col items-center justify-between gap-4 border-t border-gray-100 bg-white px-4 py-4 sm:flex-row sm:px-6">
-            {/* Items info */}
+           
             <div className="text-sm text-gray-500">
                 Showing <span className="font-medium text-gray-900">{startItem}</span> to{" "}
                 <span className="font-medium text-gray-900">{endItem}</span> of{" "}
                 <span className="font-medium text-gray-900">{totalItems}</span> posts
             </div>
 
-            {/* Pagination buttons */}
+          
             <div className="flex items-center gap-1">
-                {/* First page */}
+                
                 <Button
                     variant="outline"
                     size="sm"
@@ -89,7 +89,7 @@ export default function Pagination({
                     <ChevronsLeft className="h-4 w-4" />
                 </Button>
 
-                {/* Previous page */}
+               
                 <Button
                     variant="outline"
                     size="sm"
@@ -100,7 +100,7 @@ export default function Pagination({
                     <ChevronLeft className="h-4 w-4" />
                 </Button>
 
-                {/* Page numbers */}
+               
                 <div className="flex items-center gap-1">
                     {getPageNumbers().map((page, index) => (
                         page === -1 ? (
@@ -127,7 +127,7 @@ export default function Pagination({
                     ))}
                 </div>
 
-                {/* Next page */}
+              
                 <Button
                     variant="outline"
                     size="sm"
@@ -138,7 +138,7 @@ export default function Pagination({
                     <ChevronRight className="h-4 w-4" />
                 </Button>
 
-                {/* Last page */}
+             
                 <Button
                     variant="outline"
                     size="sm"
@@ -150,7 +150,7 @@ export default function Pagination({
                 </Button>
             </div>
 
-            {/* Page size selector */}
+         
             {onItemsPerPageChange && (
                 <div className="flex items-center gap-2 text-sm text-gray-500">
                     <span>Items per page:</span>
