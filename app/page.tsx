@@ -77,7 +77,7 @@ export default function Home() {
     return filteredPosts.slice(startIndex, endIndex);
   }, [filteredPosts, currentPage, itemsPerPage, totalPages]);
 
-  // Handle page change
+ 
   const handlePageChange = (page: number) => {
     const nextPage = Math.min(Math.max(page, 1), totalPages);
     if (nextPage === currentPage) return;
