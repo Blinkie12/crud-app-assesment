@@ -36,7 +36,7 @@ export default function Home() {
     deleteMutation,
   } = usePosts();
 
-  // Filter posts based on search query
+ 
   const filteredPosts = useMemo(() => {
     if (!postsQuery.data) return [];
     if (!searchQuery.trim()) return postsQuery.data;
@@ -50,27 +50,26 @@ export default function Home() {
     });
   }, [postsQuery.data, searchQuery]);
 
-  // Reset to first page when search query changes
+ 
   useEffect(() => {
     setCurrentPage(1);
   }, [searchQuery]);
 
-  // Reset to first page when items per page changes
+ 
   useEffect(() => {
     setCurrentPage(1);
   }, [itemsPerPage]);
 
-  // Calculate total pages
+ 
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / itemsPerPage));
 
-  // Keep currentPage valid when filtered results shrink or page size changes
+
   useEffect(() => {
     if (currentPage > totalPages) {
       setCurrentPage(totalPages);
     }
   }, [currentPage, totalPages]);
 
-  // Get current page posts
   const currentPosts = useMemo(() => {
     const page = Math.min(Math.max(currentPage, 1), totalPages);
     const startIndex = (page - 1) * itemsPerPage;
@@ -88,7 +87,6 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Handle items per page change
   const handleItemsPerPageChange = (value: number) => {
     console.log("Changing items per page to:", value);
     setItemsPerPage(value);
@@ -100,7 +98,6 @@ export default function Home() {
     setCurrentPage(1);
   }, []);
 
-  // Handle post creation
   const handleCreatePost = async (data: { title: string; body: string }) => {
     try {
       await createMutation.mutateAsync(data);
@@ -115,7 +112,6 @@ export default function Home() {
     }
   };
 
-  // Handle post update
   const handleUpdatePost = async (id: number, data: { title: string; body: string }) => {
     try {
       await updateMutation.mutateAsync({ id, ...data });
@@ -129,7 +125,6 @@ export default function Home() {
     }
   };
 
-  // Handle post deletion
   const handleDeletePost = async (id: number) => {
     if (confirm("Are you sure you want to delete this post?")) {
       try {
@@ -137,8 +132,6 @@ export default function Home() {
         setSuccessMessage("Post deleted successfully!");
         setShowSuccessAlert(true);
         setTimeout(() => setShowSuccessAlert(false), 3000);
-
-        // If we deleted the last item on the current page and not on first page, go to previous page
         if (currentPosts.length === 1 && currentPage > 1) {
           setCurrentPage(currentPage - 1);
         }
@@ -150,7 +143,6 @@ export default function Home() {
     }
   };
 
-  // Debug logs
   console.log("Current State:", {
     totalPosts: postsQuery.data?.length,
     filteredPosts: filteredPosts.length,
@@ -196,7 +188,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
       <div className="container mx-auto max-w-6xl px-4 py-12">
-        {/* Success Alert */}
+        
         {showSuccessAlert && (
           <div className="fixed top-4 right-4 z-50 animate-in slide-in-from-right-5 duration-300">
             <Alert className="border-green-200 bg-green-50 shadow-lg">
@@ -208,7 +200,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Error Alert */}
+  
         {showErrorAlert && (
           <div className="fixed top-4 right-4 z-50 animate-in slide-in-from-right-5 duration-300">
             <Alert className="border-red-200 bg-red-50 shadow-lg">
@@ -222,17 +214,13 @@ export default function Home() {
 
         {/* Header */}
         <div className="mb-12 text-center">
-          <Badge className="mb-4 border-0 bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-white shadow-md">
-            React + Next.js CRUD Challenge
-          </Badge>
+        
 
           <h1 className="mb-4 text-5xl font-bold tracking-tight text-gray-900 md:text-6xl">
-            Posts Management
+            CRUD Management
           </h1>
 
-          <p className="mx-auto max-w-2xl text-lg text-gray-600">
-            Create, update, and manage your posts with pagination support
-          </p>
+        
         </div>
 
         {/* Stats */}
@@ -306,7 +294,7 @@ export default function Home() {
           </Card>
         </div>
 
-        {/* Create Post Form */}
+       
         <Card className="mb-8 overflow-hidden border-0 bg-white shadow-lg transition-all hover:shadow-xl">
           <div className="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
             <div className="flex items-center gap-3">
@@ -327,7 +315,7 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        {/* Search Bar */}
+       
         <div className="mb-8">
           <SearchBar
             onSearch={handleSearch}
@@ -336,7 +324,6 @@ export default function Home() {
           />
         </div>
 
-        {/* Posts List */}
         <Card className="overflow-hidden border-0 bg-white shadow-lg transition-all hover:shadow-xl">
           <div className="border-b border-gray-100 bg-gray-50/50 px-6 py-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -385,7 +372,7 @@ export default function Home() {
                   onDelete={handleDeletePost}
                 />
 
-                {/* Pagination - Show if there are more posts than items per page */}
+             
                 {filteredPosts.length > itemsPerPage && (
                   <Pagination
                     currentPage={currentPage}
